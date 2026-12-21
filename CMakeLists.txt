@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(pedalbox CXX)
+set(CMAKE_CXX_STANDARD 20)
+find_package(oboe REQUIRED CONFIG)
+include(FetchContent)
+FetchContent_Declare(nam GIT_REPOSITORY https://github.com/sdatkinson/NeuralAmpModelerCore.git
+    GIT_TAG v0.6.2 SOURCE_SUBDIR none)
+FetchContent_MakeAvailable(nam)
+file(GLOB_RECURSE NAM_SRC ${nam_SOURCE_DIR}/NAM/*.cpp)
+add_library(pedalbox SHARED engine.cpp ${NAM_SRC})
+target_include_directories(pedalbox PRIVATE ${nam_SOURCE_DIR} ${nam_SOURCE_DIR}/Dependencies/eigen ${nam_SOURCE_DIR}/Dependencies/nlohmann)
+target_link_libraries(pedalbox oboe::oboe)
+target_compile_options(pedalbox PRIVATE -O3 -ffast-math)
